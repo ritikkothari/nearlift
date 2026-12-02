@@ -1,36 +1,84 @@
 # NearLift
 
-Local marketing for small businesses: market reports, 4-week ad plans, Instagram, offline and website help.
+Local marketing for small businesses: free AI market reports, Instagram and offline marketing plans, plus website and ads-setup services.
 
-Built with Next.js (App Router). The page design was carried over unchanged from the "NearLift – Preview (new design)" prototype.
+**Stack:** Next.js 16 (App Router, Cache Components, Turbopack) · React 19 · TypeScript (strict) · Tailwind CSS v4 · Motion · Lenis · Zod · Claude API (`@anthropic-ai/sdk`)
 
-## Run locally
+## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in the values
+cp .env.example .env.local   # fill in what you need; everything is optional for local dev
 npm run dev                  # http://localhost:3000
 ```
 
-| Variable | What it's for |
+| Script | |
 |---|---|
-| `ANTHROPIC_API_KEY` | Live market reports, plans and translations (Claude). Without it, the sample report and plan still work. |
-| `ADMIN_KEY` | Sign in at `/admin` to see website and ads requests in the inbox. |
+| `npm run dev` | Dev server |
+| `npm run build` / `npm start` | Production build / server |
+| `npm run lint` | ESLint (incl. React Compiler rules) |
+| `npx tsc --noEmit` | Type-check |
 
-## How it's put together
+## Routes
 
-| Path | What it is |
+| Route | What it is |
 |---|---|
-| `app/_content/body.html` | Page markup |
-| `app/globals.css` | All styles |
-| `public/nearlift/app.js` | Page behaviour (tabs, forms, reports, plans, exports, translations) |
-| `public/nearlift/claude-shim.js` | Gives the page script the `window.claude.use()` API it was written against, backed by the routes below |
-| `app/api/sample` | Calls Claude server-side and returns JSON |
-| `app/api/tickets` | Stores website and ads requests (`.data/tickets.json`) |
-| `app/api/admin`, `app/admin` | Owner sign-in for the inbox |
+| `/` | Home: hero, how it works, tools, pricing, FAQ |
+| `/market-report` | Free AI market report + 4-week ad plan |
+| `/instagram-plan` | Free 4-week Instagram plan |
+| `/offline-marketing` | Offline ideas + printable flyer text |
+| `/website-design` | Website packages + request form |
+| `/ads-setup` | Ads setup service + request form (first month free) |
+| `/pricing`, `/privacy`, `/terms` | Pricing and legal |
+| `/admin`, `/admin/inbox` | Owner sign-in and lead inbox (noindex) |
 
-## Before going live
+## Folder structure
 
-- **Requests storage:** `lib/tickets.ts` writes to a local JSON file. That's fine locally, but serverless hosts (such as Vercel) don't keep files. Move it to a database (for example Postgres) before launch.
-- **AI cost:** `/api/sample` has a simple per-IP limit (12 requests a minute). Tune it in `app/api/sample/route.ts`.
-- **Contact fallback:** set `TICKET_FORM_URL` and `CONTACT_EMAIL` near the top of the tickets section in `public/nearlift/app.js`.
+```
+src/
+  app/                    Routes only (thin pages that compose sections/features)
+    (site)/               Public pages sharing header + footer
+    admin/                Owner area
+    sitemap.ts robots.ts manifest.ts opengraph-image.tsx icon.svg
+  components/
+    ui/                   Design-system primitives (Button, Card, form fields…)
+    layout/               Header, footer, logo
+    sections/             Page sections (hero, pricing, FAQ, CTA…)
+    motion/               Lenis smooth scroll, reveal/stagger, marquee
+    charts/ tool/ seo/    Charts, shared tool result blocks, JSON-LD
+  features/               Feature modules: schema + server actions + components
+    market-report/ marketing-plan/ instagram-plan/ offline-marketing/
+    business-profile/     Shared form + server-side tool runner
+    ai-tools/             Server actions for the AI tools
+    lead-requests/        Website/ads request forms, store, actions
+    analytics/            GA4, Google Ads, Meta Pixel, consent banner
+    admin/
+  constants/              All copy, data, routes, SEO text, samples
+  lib/                    Utilities; lib/server/* is server-only (env, AI, rate limit, admin session)
+  hooks/ types/
+```
+
+**Conventions**
+- No hard-coded copy in components: text and data live in `src/constants`.
+- Every route is declared in `constants/routes.ts`; the sitemap and navigation read from it.
+- Zod schemas are the single source of truth: types, Claude's structured output format and server validation.
+- Prompts are built on the server from validated input; the client never sends raw prompts.
+
+## SEO
+
+- Per-page title, description, keywords, canonical, Open Graph and Twitter cards (`lib/seo/metadata.ts`, text in `constants/seo.ts`)
+- Generated share image, `sitemap.xml`, `robots.txt`, web manifest
+- JSON-LD: Organization, WebSite, FAQPage, BreadcrumbList, Service, WebApplication
+- Every public page is statically prerendered; semantic HTML with one `<h1>` per page
+- Search Console / Bing verification via env vars
+
+## Ads & analytics
+
+Set `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID` (+ conversion labels) and/or `NEXT_PUBLIC_META_PIXEL_ID`. Tags use Google Consent Mode v2 and a cookie banner; the Meta Pixel loads only after consent. Conversions fire on lead submit (`generate_lead`, Google Ads conversion, Meta `Lead`) and when a market report is generated.
+
+## Before launch
+
+- **Leads storage:** `features/lead-requests/store.ts` writes to `.data/leads.json`, which doesn't persist on serverless hosts. Set `LEADS_WEBHOOK_URL` and/or move the store to a database.
+- **Rate limiting** is in-memory (per instance). Use a shared store (e.g. Upstash Redis) when running several instances.
+- **Payments:** set Stripe Payment Links. There's no account system yet, so paid unlocks aren't verified server-side.
+- **Legal text** in `constants/content/legal.ts` is a template; have it reviewed.
