@@ -1,11 +1,21 @@
 /** Brand and site-wide settings. Anything environment-specific comes from env vars. */
 
+const VERCEL_ENV = process.env.VERCEL_ENV; // "production" | "preview" | "development" | undefined
+
 function resolveSiteUrl(): string {
-  const fromEnv =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
-  return (fromEnv ?? "http://localhost:3000").replace(/\/$/, "");
+  // Staging (preview) builds use their own branch URL so canonical links and
+  // the sitemap never point at production.
+  const previewUrl =
+    VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : undefined;
+  const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined;
+  const url = previewUrl ?? process.env.NEXT_PUBLIC_SITE_URL ?? productionUrl ?? "http://localhost:3000";
+  return url.replace(/\/$/, "");
 }
+
+/** Only production may be indexed; staging/preview builds are hidden from search engines. */
+export const IS_INDEXABLE = VERCEL_ENV === undefined || VERCEL_ENV === "production";
 
 export const SITE = {
   name: "NearLift",
