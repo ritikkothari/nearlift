@@ -107,7 +107,7 @@ export const REPORT_COPY = {
     checklist: "Launch readiness",
   },
   keywordColumns: ["Keyword", "Monthly searches", "Trend", "Intent", "Competition", "Est. CPC"],
-  nextStep: { label: "Want us to launch this for you? First month free.", href: ROUTES.adsSetup },
+  nextStep: { label: "Want us to launch this for you? Setup is free.", href: ROUTES.adsSetup },
 } as const;
 
 export const PLAN_COPY = {

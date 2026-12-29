@@ -12,19 +12,17 @@ interface MarqueeProps {
  */
 export function Marquee({ items, className }: MarqueeProps) {
   const renderRow = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-10 pr-10">
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-8 pr-8">
       {items.map((item, index) => (
         <li
           key={`${item}-${index}`}
           className={cn(
-            "whitespace-nowrap font-serif text-2xl italic sm:text-3xl",
-            index % 4 === 1 ? "text-brand" : "text-ink",
+            "whitespace-nowrap font-serif text-[1.35rem] font-light italic sm:text-[1.6rem]",
+            index % 3 === 1 ? "text-gold" : "text-emerald",
           )}
         >
           {item}
-          <span aria-hidden="true" className="ml-10 text-base not-italic text-brand">
-            •
-          </span>
+          <span aria-hidden="true" className="ml-8 inline-block size-1.5 -translate-y-1 rounded-full bg-gold" />
         </li>
       ))}
     </ul>

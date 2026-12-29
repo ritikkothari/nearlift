@@ -10,7 +10,7 @@ export const MAIN_NAV: readonly NavItem[] = [
   { label: "Market Report", href: ROUTES.marketReport, description: "Demand, keywords and competitors in your city" },
   { label: "Instagram", href: ROUTES.instagramPlan, description: "A free 4-week posting plan with captions" },
   { label: "Website", href: ROUTES.websiteDesign, description: "A site built to get local calls" },
-  { label: "Ads Setup", href: ROUTES.adsSetup, description: "Google and Instagram ads, first month free" },
+  { label: "Ads Setup", href: ROUTES.adsSetup, description: "Google and Instagram ads, free setup" },
   { label: "Offline", href: ROUTES.offlineMarketing, description: "Flyers, events and partnerships" },
   { label: "Pricing", href: ROUTES.pricing },
 ];

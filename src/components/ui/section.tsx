@@ -2,9 +2,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const TONES = {
-  default: "bg-surface",
-  soft: "bg-surface-soft",
-  dark: "bg-ink text-white",
+  default: "",
+  soft: "bg-surface-soft/60",
+  dark: "emerald-panel text-cream",
 } as const;
 
 interface SectionProps extends ComponentProps<"section"> {
@@ -33,11 +33,11 @@ interface SectionHeadingProps {
 export function SectionHeading({ eyebrow, title, description, align = "left", as: Heading = "h2", id, className }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-brand">{eyebrow}</p>}
-      <Heading id={id} className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+      {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+      <Heading id={id} className="text-[2rem] leading-[1.1] sm:text-[2.6rem] lg:text-5xl">
         {title}
       </Heading>
-      {description && <p className="mt-4 text-lg leading-relaxed text-muted">{description}</p>}
+      {description && <p className="mt-4 text-lg leading-[1.7] text-muted">{description}</p>}
     </div>
   );
 }

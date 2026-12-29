@@ -20,7 +20,7 @@ export const WEBSITE_PAGE = {
   formTitle: "Request your website",
   formDescription: `Takes about 2 minutes. We'll reply within ${RESPONSE_TIME}.`,
   submitLabel: "Submit request",
-  heroChips: ["Book now", "★★★★★", "Call"],
+  heroChips: ["Google", "Maps", "Calls"],
 } as const;
 
 export const WEBSITE_PACKAGES: readonly ServicePackage[] = [
@@ -68,14 +68,14 @@ export const TIMELINE_OPTIONS = ["Within 2 weeks", "Within a month", "1–3 mont
 // ---- Ads setup ----
 
 export const ADS_PAGE = {
-  eyebrow: "First month free",
+  eyebrow: "Free ad setup",
   title: "Ads that bring customers through your door.",
   description: `Tell us about your business and goals. Our team will set up your Google and Instagram ads, tracking and targeting, and get back to you within ${RESPONSE_TIME} with a plan and a quote.`,
   primaryCta: "Contact us for ads setup",
   formTitle: "Contact us for ads setup",
   formDescription: `Takes about 2 minutes. We'll reply within ${RESPONSE_TIME}.`,
   offerNote:
-    "Your first month of ads setup and management is free. You only pay Google or Meta directly for the ads themselves. No contract. Cancel anytime.",
+    "Ad setup is free. You only pay Google or Meta directly for the ads themselves. No contract. Cancel anytime.",
   submitLabel: "Send request",
   heroChips: ["Google Ads", "Instagram Ads", "Tracking"],
   featuresTitle: "What we set up for you",

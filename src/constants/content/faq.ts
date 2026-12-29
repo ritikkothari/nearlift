@@ -21,9 +21,9 @@ export const FAQ: readonly FaqItem[] = [
       "Yes. The Instagram plan is built for a zero budget, and the offline ideas tool has a Zero budget switch that only suggests free tactics like partnerships, referrals and community events.",
   },
   {
-    question: "What does “first month free” mean for ads setup?",
+    question: "Is ads setup really free?",
     answer:
-      "We set up and manage your Google and Instagram ads for the first month at no charge. You only pay Google or Meta directly for the ads themselves. There's no contract and you can cancel anytime.",
+      "Yes. We set up your Google and Instagram ads, tracking and targeting at no charge. You only pay Google or Meta directly for the ads themselves. There's no contract and you can cancel anytime.",
   },
   {
     question: "How much does a website cost?",

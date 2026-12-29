@@ -26,30 +26,30 @@ export function PricingPlans({ className }: { className?: string }) {
         <StaggerItem
           key={plan.id}
           className={cn(
-            "relative flex flex-col rounded-lg border bg-surface p-7 transition-[transform,box-shadow] duration-300 ease-out-expo hover:-translate-y-1 hover:shadow-lift",
-            plan.featured ? "border-ink shadow-lift" : "border-line shadow-card",
+            "emerald-panel relative flex flex-col rounded-lg border px-7 py-9 text-cream shadow-emerald transition-transform duration-300 ease-out-expo hover:-translate-y-1",
+            plan.featured ? "border-[#c9a86b] ring-1 ring-[#c9a86b]/35" : "border-emerald-deep",
           )}
         >
           {plan.featured && (
-            <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+            <span className="mb-3 w-fit rounded-full border border-gold-light/35 bg-gold-light/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
               {PRICING_SECTION.featuredBadge}
             </span>
           )}
-          <h3 className="text-xl font-medium">{plan.name}</h3>
-          <p className="mt-1 text-sm text-muted">{plan.description}</p>
-          <p className="mt-5 font-serif text-4xl font-medium tracking-tight" suppressHydrationWarning>
+          <h3 className="text-2xl text-cream">{plan.name}</h3>
+          <p className="mt-1 text-sm text-[#cfdcd5]">{plan.description}</p>
+          <p className="mt-6 font-serif text-[2.6rem] font-light leading-none tracking-tight text-cream" suppressHydrationWarning>
             {priceFor(plan.id)}
-            {plan.period && <span className="ml-1.5 font-sans text-sm font-medium text-muted">{plan.period}</span>}
+            {plan.period && <span className="ml-1.5 font-sans text-sm font-medium text-[#cfdcd5]">{plan.period}</span>}
           </p>
           <ul className="mt-6 flex-1 space-y-2.5">
             {plan.features.map((feature) => (
-              <li key={feature} className="flex gap-2.5 text-[15px]">
-                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
+              <li key={feature} className="flex gap-2.5 text-[15px] text-cream">
+                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-bright" />
                 {feature}
               </li>
             ))}
           </ul>
-          <ButtonLink href={plan.cta.href} variant={plan.featured ? "primary" : "secondary"} className="mt-7 w-full">
+          <ButtonLink href={plan.cta.href} variant={plan.featured ? "gold" : "outline-light"} className="mt-7 w-full">
             {plan.cta.label}
           </ButtonLink>
         </StaggerItem>

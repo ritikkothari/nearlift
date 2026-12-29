@@ -10,22 +10,22 @@ export function ServicePackages({ packages }: { packages: readonly ServicePackag
         <StaggerItem
           key={pkg.title}
           className={cn(
-            "relative flex flex-col rounded-lg border bg-surface p-6 shadow-card",
-            pkg.badge ? "border-ink" : "border-line",
+            "emerald-panel relative flex flex-col rounded-lg border px-7 py-8 text-cream shadow-emerald",
+            pkg.badge ? "border-[#c9a86b] ring-1 ring-[#c9a86b]/35" : "border-emerald-deep",
           )}
         >
           {pkg.badge && (
-            <span className="absolute -top-3 left-6 rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+            <span className="mb-3 w-fit rounded-full border border-gold-light/35 bg-gold-light/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
               {pkg.badge}
             </span>
           )}
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand">{pkg.name}</p>
-          <h3 className="mt-2 text-xl font-medium">{pkg.title}</h3>
-          <p className="mt-2 text-[15px] text-muted">{pkg.description}</p>
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-gold-light">{pkg.name}</p>
+          <h3 className="mt-2 text-2xl text-cream">{pkg.title}</h3>
+          <p className="mt-2 text-[15px] text-[#cfdcd5]">{pkg.description}</p>
           <ul className="mt-5 space-y-2.5">
             {pkg.features.map((feature) => (
-              <li key={feature} className="flex gap-2.5 text-[15px]">
-                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand" />
+              <li key={feature} className="flex gap-2.5 text-[15px] text-cream">
+                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-gold-bright" />
                 {feature}
               </li>
             ))}

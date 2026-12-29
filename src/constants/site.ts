@@ -26,8 +26,8 @@ export const SITE = {
   url: resolveSiteUrl(),
   locale: "en_US",
   language: "en",
-  themeColor: "#14213d",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  themeColor: "#123f35",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@nearlift.live",
   twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE ?? "",
   keywords: [
     "local marketing",

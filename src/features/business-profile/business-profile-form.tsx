@@ -75,7 +75,7 @@ export function BusinessProfileForm({
   };
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-xl border border-line bg-surface p-5 shadow-lift sm:p-8" aria-busy={pending}>
+    <form onSubmit={submit} noValidate className="gold-edge rounded-lg border border-line bg-surface p-5 shadow-card sm:p-8" aria-busy={pending}>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         <SelectField
           label={BUSINESS_FORM.businessType}

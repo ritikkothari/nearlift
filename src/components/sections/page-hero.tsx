@@ -25,12 +25,14 @@ interface PageHeroProps {
 /** The top of every page. Holds the page's single <h1>. */
 export function PageHero({ eyebrow, title, description, primaryAction, secondaryAction, trustPoints, visual, className }: PageHeroProps) {
   return (
-    <section className={cn("relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-16", className)}>
-      <div className={cn("container-page grid items-center gap-10", visual && "lg:grid-cols-[1fr_1.1fr] lg:gap-14")}>
+    <section className={cn("relative overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-16", className)}>
+      <div className="container-page">
         <Reveal>
-          {eyebrow && <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-brand">{eyebrow}</p>}
-          <h1 className="text-[2.6rem] font-medium leading-[1.05] tracking-tight sm:text-6xl">{title}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{description}</p>
+          {eyebrow && (
+            <p className="eyebrow mb-5 inline-block border-b border-gold pb-1.5 tracking-[0.2em]">{eyebrow}</p>
+          )}
+          <h1 className="max-w-[18ch] text-[2.7rem] font-light leading-[1.04] sm:text-6xl lg:text-[4.75rem]">{title}</h1>
+          <p className="mt-6 max-w-2xl text-[17px] leading-[1.75] text-muted sm:text-lg">{description}</p>
           {(primaryAction || secondaryAction) && (
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {primaryAction && (
@@ -49,14 +51,18 @@ export function PageHero({ eyebrow, title, description, primaryAction, secondary
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
               {trustPoints.map((point) => (
                 <li key={point} className="flex items-center gap-1.5">
-                  <Check aria-hidden="true" className="size-4 text-brand" />
+                  <Check aria-hidden="true" className="size-4 text-gold" />
                   {point}
                 </li>
               ))}
             </ul>
           )}
         </Reveal>
-        {visual && <Reveal delay={0.15}>{visual}</Reveal>}
+        {visual && (
+          <Reveal delay={0.15} className="mt-10 sm:mt-12">
+            {visual}
+          </Reveal>
+        )}
       </div>
     </section>
   );

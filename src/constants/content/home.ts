@@ -17,9 +17,9 @@ export const MARQUEE_TITLE = "Made for local businesses like yours";
 export const HOW_IT_WORKS = {
   title: "From idea to first customers in three steps",
   steps: [
-    { title: "Tell us about you", description: "Your business type, city and monthly budget. Add what makes you different for sharper results." },
-    { title: "Get your free report", description: "Market fit, seasonal demand, the keywords people search and who you're up against." },
-    { title: "Start with confidence", description: "A launch checklist, ad copy and a plan for this month, so you know exactly what to do first." },
+    { title: "Tell us about you", description: "Business, city and budget" },
+    { title: "Get your free report", description: "Market fit, demand and keywords" },
+    { title: "Start with confidence", description: "Know exactly what to do first" },
   ],
 } as const;
 
@@ -41,7 +41,7 @@ export const TOOLS_SECTION = {
     { title: "Market Report", description: "See demand, keywords and competitors in your city before you spend a cent.", href: ROUTES.marketReport, icon: "chart", badge: "Free", cta: "Try it" },
     { title: "Instagram Plan", description: "Four weeks of reels, posts, stories and captions. No ads, no budget.", href: ROUTES.instagramPlan, icon: "instagram", badge: "Free", cta: "Build my plan" },
     { title: "Website", description: "A fast, mobile-first site built to turn local searches into calls and bookings.", href: ROUTES.websiteDesign, icon: "globe", cta: "Request a quote" },
-    { title: "Ads Setup", description: "We set up Google and Instagram ads that bring local calls. First month free.", href: ROUTES.adsSetup, icon: "megaphone", badge: "First month free", cta: "Get started" },
+    { title: "Ads Setup", description: "We set up Google and Instagram ads that bring local calls. Setup is free.", href: ROUTES.adsSetup, icon: "megaphone", badge: "Free setup", cta: "Get started" },
     { title: "Offline Ideas", description: "Flyers, events and partnerships that bring people through your door.", href: ROUTES.offlineMarketing, icon: "flyer", badge: "Free", cta: "Get ideas" },
   ] satisfies ToolCard[],
 } as const;

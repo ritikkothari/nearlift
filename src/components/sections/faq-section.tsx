@@ -19,12 +19,12 @@ export function FaqSection({ items, title = "Frequently asked questions", withSc
       {withSchema && <JsonLd data={faqSchema(items)} />}
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
         <SectionHeading id="faq-title" title={title} />
-        <Reveal className="divide-y divide-line border-y border-line">
+        <Reveal className="divide-y divide-line border-y border-gold-light">
           {items.map((item) => (
             <details key={item.question} className="group py-1 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left text-lg font-medium">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left font-serif text-xl text-emerald">
                 {item.question}
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition-transform duration-300 group-open:rotate-45">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-gold-light text-gold transition-transform duration-300 group-open:rotate-45">
                   <Plus aria-hidden="true" className="size-4" />
                 </span>
               </summary>

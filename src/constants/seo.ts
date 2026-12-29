@@ -38,9 +38,9 @@ export const PAGE_SEO = {
     keywords: ["small business website", "local business website design", "landing page for ads", "local SEO website"],
   },
   [ROUTES.adsSetup]: {
-    title: "Google & Instagram Ads Setup – First Month Free",
+    title: "Free Google & Instagram Ads Setup",
     description:
-      "We set up and manage Google and Instagram ads that bring local calls and bookings. First month free, no contract. Request a plan.",
+      "We set up and manage Google and Instagram ads that bring local calls and bookings. Setup is free, no contract. Request a plan.",
     keywords: ["Google Ads setup", "Instagram ads for local business", "Facebook ads management", "local ads agency"],
   },
   [ROUTES.pricing]: {

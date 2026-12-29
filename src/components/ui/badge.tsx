@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 
 const TONES = {
   neutral: "bg-surface-sunken text-muted",
-  brand: "bg-brand-soft text-brand-ink",
+  brand: "border border-gold-light bg-surface text-gold",
   success: "bg-success-soft text-success",
   warning: "bg-warning-soft text-warning",
   danger: "bg-danger-soft text-danger",
-  dark: "bg-ink text-white",
+  dark: "bg-emerald text-cream",
 } as const;
 
 export type BadgeTone = keyof typeof TONES;

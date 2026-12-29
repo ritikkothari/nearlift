@@ -4,7 +4,7 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const CONTROL =
-  "block h-11 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] text-ink placeholder:text-subtle transition-colors hover:border-subtle focus:border-ink focus:outline-none focus:ring-3 focus:ring-sky aria-invalid:border-danger aria-invalid:ring-danger-soft disabled:bg-surface-sunken disabled:text-subtle";
+  "block h-11 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-subtle transition-colors hover:border-line-strong focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15 aria-invalid:border-danger aria-invalid:ring-danger-soft disabled:bg-surface-sunken disabled:text-subtle";
 
 interface FieldProps {
   label: string;
@@ -117,10 +117,10 @@ export function ChoiceGroup({ legend, name, options, defaultValues = [], error }
         {options.map((option) => (
           <label
             key={option}
-            className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-strong px-3.5 py-2 text-sm text-ink transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+            className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm text-ink transition-colors hover:border-gold has-checked:border-emerald has-checked:bg-emerald has-checked:text-cream has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold"
           >
             <input type="checkbox" name={name} value={option} defaultChecked={defaultValues.includes(option)} className="sr-only" />
-            <span aria-hidden="true" className="text-base leading-none text-subtle group-has-checked:text-brand">
+            <span aria-hidden="true" className="text-base leading-none text-subtle group-has-checked:text-gold-bright">
               ✓
             </span>
             {option}

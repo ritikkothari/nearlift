@@ -78,7 +78,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       heading: "Services",
       body: [
-        "Website and ads setup work is quoted individually. Advertising spend is paid directly to Google or Meta and is separate from our fees. The first month of ads setup and management is free where offered.",
+        "Website and ads setup work is quoted individually. Advertising spend is paid directly to Google or Meta and is separate from our fees. Ads setup is free where offered.",
       ],
     },
     {

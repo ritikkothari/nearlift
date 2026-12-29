@@ -43,7 +43,7 @@ export function LeadFormShell({ kind, action, title, description, note, submitLa
   if (state.status === "success") {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="rounded-xl border border-success/25 bg-success-soft p-8">
-        <h3 className="text-2xl font-medium">Request received</h3>
+        <h3 className="text-[1.9rem]">Request received</h3>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">
           Your ticket number is <b className="font-semibold text-ink">{state.ticketId}</b>. We&apos;ll review your details and reply
           {state.email ? (
@@ -59,10 +59,10 @@ export function LeadFormShell({ kind, action, title, description, note, submitLa
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl border border-line bg-surface p-5 shadow-lift sm:p-8" noValidate>
-      <h3 className="text-2xl font-medium">{title}</h3>
+    <form onSubmit={onSubmit} className="gold-edge rounded-lg border border-line bg-surface p-5 shadow-card sm:p-8" noValidate>
+      <h3 className="text-[1.9rem]">{title}</h3>
       <p className="mt-1 text-[15px] text-muted">{description}</p>
-      {note && <p className="mt-4 rounded-md bg-brand-soft p-3 text-sm text-brand-ink">{note}</p>}
+      {note && <p className="mt-4 rounded-xl border border-gold-light border-l-4 border-l-brand bg-white p-3.5 text-sm text-ink">{note}</p>}
 
       {/* Honeypot: hidden from people, tempting to bots. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

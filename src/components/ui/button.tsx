@@ -4,17 +4,21 @@ import { cn } from "@/lib/utils";
 import { Spinner } from "./spinner";
 
 const VARIANTS = {
-  primary: "bg-brand text-white shadow-[0_8px_20px_-10px_rgb(232_93_74/0.8)] hover:bg-brand-strong",
-  secondary: "border border-ink bg-surface text-ink hover:bg-ink hover:text-white",
-  dark: "bg-ink text-white hover:bg-navy-strong",
-  ghost: "text-ink hover:bg-surface-soft",
-  link: "rounded-none px-0 text-ink underline decoration-brand decoration-2 underline-offset-[6px] hover:text-brand-strong",
+  primary:
+    "border border-emerald-deep bg-[linear-gradient(180deg,#1a5546,#123f35)] text-cream shadow-[inset_0_0_0_1px_rgb(233_220_194/0.25),0_12px_26px_-16px_rgb(18_63_53/0.8)] hover:bg-[linear-gradient(180deg,#1f6352,#15493d)] hover:shadow-[inset_0_0_0_1px_rgb(233_220_194/0.45),0_16px_30px_-16px_rgb(18_63_53/0.85)]",
+  secondary: "border border-gold bg-transparent text-emerald hover:bg-gold-light",
+  /** Champagne button for dark emerald surfaces. */
+  gold: "border border-[#c9a86b] bg-[linear-gradient(180deg,#f3e6c8,#d9be8a)] text-emerald hover:brightness-105",
+  /** Outline button for dark emerald surfaces. */
+  "outline-light": "border border-gold-bright bg-transparent text-cream hover:bg-gold-bright hover:text-emerald",
+  ghost: "text-emerald hover:bg-surface-soft",
+  link: "rounded-none px-0 text-emerald underline decoration-gold decoration-1 underline-offset-[6px] hover:text-brand",
 } as const;
 
 const SIZES = {
-  sm: "h-9 px-3.5 text-sm",
-  md: "h-11 px-5 text-[15px]",
-  lg: "h-13 px-7 text-base",
+  sm: "h-9 px-4 text-sm",
+  md: "h-11 px-6 text-[15px]",
+  lg: "h-13 px-8 text-base",
 } as const;
 
 export type ButtonVariant = keyof typeof VARIANTS;
@@ -27,7 +31,7 @@ interface StyleProps {
 
 export function buttonStyles({ variant = "primary", size = "md" }: StyleProps = {}, className?: string) {
   return cn(
-    "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-[background-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px disabled:pointer-events-none disabled:opacity-55",
+    "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium tracking-[0.04em] transition-[background-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px disabled:pointer-events-none disabled:opacity-55",
     variant !== "link" && SIZES[size],
     VARIANTS[variant],
     className,
